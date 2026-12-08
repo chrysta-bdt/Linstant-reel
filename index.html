@@ -232,7 +232,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 <script>
 {
   const TRENDS = [["trend-hommes","Trend","Les hommes d'honneur"],["trend-mariee","Trend","Avant, après : la mariée"],["trend-marie","Trend","Le marié et sa team"],["trend-mari","Trend","« Je reste avec mon mari »"],["spontane-demoiselles","Spontané","La mariée et ses demoiselles"]];
-  const FILMS = [["film-2","Unis pour la vie","Nicole & Nathan","0:53"],["hero","La cérémonie au jardin","Kelia & Jose","0:39","film-7"],["film-5","Toute la journée","Giovanna & Maxime","3:33"],["film-3","Le mariage civil","Maud & Ruben","2:00"],["film-1","Cérémonie et réception","Brice & Audrey","1:04"],["film-4","Le oui à la mairie","Djeremy & Kathleen","1:09"],["film-6","De la cérémonie à la fête","Gabrielle & Didier","1:02"]];
+  const FILMS = [["hero","La cérémonie au jardin","Kelia & Jose","0:39","film-7"],["film-5","Toute la journée","Giovanna & Maxime","3:33"],["film-3","Le mariage civil","Maud & Ruben","2:00"],["film-1","Cérémonie et réception","Brice & Audrey","1:04"],["film-4","Le oui à la mairie","Djeremy & Kathleen","1:09"],["film-6","De la cérémonie à la fête","Gabrielle & Didier","1:02"]];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = [];
   const stopOthers = keep => all.forEach(o => { if (o !== keep && o.dataset.kind === "film" && !o.paused) o.pause(); if (o !== keep && o.dataset.kind === "trend" && !o.muted) { o.muted = true; o.closest(".v").querySelector(".snd").textContent = "Son coupé"; } });
