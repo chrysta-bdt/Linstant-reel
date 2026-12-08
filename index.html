@@ -80,7 +80,7 @@ h2 em,h1 em{font-style:italic;color:var(--accent)}
 
 /* Réalisations */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:var(--soft);margin-top:22px;flex-wrap:wrap}
+.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:26px;background:var(--soft);margin-top:22px;flex-wrap:wrap}
 .tabs button{border:0;background:transparent;color:var(--muted);font:500 15px "Jost",sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--plum);color:var(--on-plum)}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(210px,58vw);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 10px}
@@ -95,6 +95,9 @@ h2 em,h1 em{font-style:italic;color:var(--accent)}
 .v .snd{position:absolute;top:10px;right:10px;font-size:12px;color:#fff;background:rgba(30,10,20,.55);padding:4px 9px;border-radius:999px;pointer-events:none}
 .v .dur{position:absolute;top:10px;left:10px;font-size:12px;color:#fff;background:rgba(30,10,20,.55);padding:4px 9px;border-radius:999px}
 .v.on figcaption,.v.on .dur{display:none}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px 2px 10px}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+.hgrid .v{aspect-ratio:16/9}
 .ig{font-weight:500;color:var(--accent);text-decoration:none}
 
 /* Formules */
@@ -188,16 +191,18 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
     <div class="tabs" role="tablist" aria-label="Type de réalisations">
       <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">Trends &amp; spontané</button>
       <button type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2">Films récap</button>
+      <button type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3">Format horizontal</button>
     </div>
     <div id="p1" role="tabpanel" aria-labelledby="t1"><div class="strip" id="s1"></div></div>
     <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="strip" id="s2"></div></div>
+    <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="hgrid" id="s3"></div></div>
   </div>
 </section>
 
 <section class="band" id="formules" style="background:var(--soft)">
   <div class="wrap">
     <h2>Trois <em>formules</em></h2>
-    <p class="lead">Des montages verticaux prêts à poster, livrés sous 48&nbsp;h.</p>
+    <p class="lead">Des montages prêts à poster, verticaux ou horizontaux, livrés sous 48&nbsp;h.</p>
     <div class="coll">
       <article class="c"><div class="c-top"><h3>Intime</h3></div><p class="hrs">4&nbsp;h · 2 montages</p><p class="what">Préparatifs · Cérémonie · Shooting couple</p><a class="btn" href="https://cal.com/l-instant.reel/appel-decouverte?formule=Intime" target="_blank" rel="noopener">Je suis intéressé(e)</a></article>
       <article class="c star"><span class="tagline">La plus choisie</span><div class="c-top"><h3>Signature</h3></div><p class="hrs">8&nbsp;h · 3 montages</p><p class="what">Préparatifs · Cérémonie religieuse ou laïque · Shooting couple · Réception</p><a class="btn" href="https://cal.com/l-instant.reel/appel-decouverte?formule=Signature" target="_blank" rel="noopener">Je suis intéressé(e)</a></article>
@@ -232,7 +237,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 <script>
 {
   const TRENDS = [["trend-hommes","Trend","Les hommes d'honneur"],["trend-mariee","Trend","Avant, après : la mariée"],["trend-marie","Trend","Le marié et sa team"],["trend-mari","Trend","« Je reste avec mon mari »"],["spontane-demoiselles","Spontané","La mariée et ses demoiselles"]];
-  const FILMS = [["hero","La cérémonie au jardin","Kelia & Jose","0:39","film-7"],["film-5","Toute la journée","Giovanna & Maxime","3:33"],["film-3","Le mariage civil","Maud & Ruben","2:00"],["film-1","Cérémonie et réception","Brice & Audrey","1:04"],["film-4","Le oui à la mairie","Djeremy & Kathleen","1:09"],["film-6","De la cérémonie à la fête","Gabrielle & Didier","1:02"]];
+  const FILMS = [["hero","La cérémonie au jardin","Kelia & Jose","0:39","film-7"],["film-5","Toute la journée","Giovanna & Maxime","3:33"],["film-3","Le mariage civil","Maud & Ruben","2:00"],["film-4","Le oui à la mairie","Djeremy & Kathleen","1:09"],["film-6","De la cérémonie à la fête","Gabrielle & Didier","1:02"]];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = [];
   const stopOthers = keep => all.forEach(o => { if (o !== keep && o.dataset.kind === "film" && !o.paused) o.pause(); if (o !== keep && o.dataset.kind === "trend" && !o.muted) { o.muted = true; o.closest(".v").querySelector(".snd").textContent = "Son coupé"; } });
@@ -264,6 +269,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
     }
   };
   fill("s1", TRENDS, "trend"); fill("s2", FILMS, "film");
+  fill("s3", [["film-2","Unis pour la vie","Nicole & Nathan","0:53","film-2-h"],["film-1","Cérémonie et réception","Brice & Audrey","1:04","film-1-h"]], "film");
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
     if (v.dataset.kind === "trend") { if (e.isIntersecting && !still) v.play().catch(() => {}); else v.pause(); }
     else if (!e.isIntersecting && !v.paused) v.pause(); }), { threshold: .5 });
